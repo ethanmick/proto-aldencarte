@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aldencarte — Medieval World Forge</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header class="panel-head">
+        <h1>Alden&shy;carte</h1>
+        <p class="subtitle">a forge of medieval worlds</p>
+      </header>
+
+      <section class="panel-section seed-row">
+        <label for="seed-input">Seed of Creation</label>
+        <div class="seed-controls">
+          <input id="seed-input" type="text" spellcheck="false" autocomplete="off">
+          <button id="dice-btn" title="Random seed" aria-label="Random seed">⚄</button>
+        </div>
+      </section>
+
+      <button id="generate-btn" class="big-btn">⚒&nbsp; Forge a New World</button>
+
+      <section class="panel-section">
+        <h2>Shape of the Land</h2>
+        <div class="slider-row">
+          <label>Landmass <span class="slider-ends"><em>isles</em><em>continent</em></span></label>
+          <input type="range" id="p-landmass" min="0" max="100" value="62">
+        </div>
+        <div class="slider-row">
+          <label>The Seas <span class="slider-ends"><em>low</em><em>drowned</em></span></label>
+          <input type="range" id="p-sealevel" min="0" max="100" value="46">
+        </div>
+        <div class="slider-row">
+          <label>Mountains <span class="slider-ends"><em>plains</em><em>peaks</em></span></label>
+          <input type="range" id="p-mountains" min="0" max="100" value="55">
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Clime &amp; Growth</h2>
+        <div class="slider-row">
+          <label>Warmth <span class="slider-ends"><em>frozen</em><em>balmy</em></span></label>
+          <input type="range" id="p-warmth" min="0" max="100" value="55">
+        </div>
+        <div class="slider-row">
+          <label>Rainfall <span class="slider-ends"><em>arid</em><em>sodden</em></span></label>
+          <input type="range" id="p-rainfall" min="0" max="100" value="55">
+        </div>
+        <div class="slider-row">
+          <label>Woodland <span class="slider-ends"><em>bare</em><em>wild</em></span></label>
+          <input type="range" id="p-forest" min="0" max="100" value="60">
+        </div>
+        <div class="slider-row">
+          <label>Rivers <span class="slider-ends"><em>few</em><em>many</em></span></label>
+          <input type="range" id="p-rivers" min="0" max="100" value="55">
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Folk &amp; Relics</h2>
+        <div class="slider-row">
+          <label>Hamlets <span class="slider-ends"><em>empty</em><em>peopled</em></span></label>
+          <input type="range" id="p-settlements" min="0" max="100" value="55">
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="p-labels" checked> Place names</label>
+          <label><input type="checkbox" id="p-decor" checked> Sea beasts &amp; flourishes</label>
+          <label><input type="checkbox" id="p-anim" checked> Living world</label>
+        </div>
+      </section>
+
+      <section class="panel-section" id="survey-section" hidden>
+        <h2>Surveyor's Report</h2>
+        <div id="survey-body"></div>
+      </section>
+
+      <section class="panel-section legend">
+        <h2>Legend</h2>
+        <div class="legend-grid">
+          <span><canvas class="lg" data-glyph="mountain" width="26" height="22"></canvas>mountains</span>
+          <span><canvas class="lg" data-glyph="pine" width="26" height="22"></canvas>pinewood</span>
+          <span><canvas class="lg" data-glyph="oak" width="26" height="22"></canvas>broadleaf</span>
+          <span><canvas class="lg" data-glyph="marsh" width="26" height="22"></canvas>marshland</span>
+          <span><canvas class="lg" data-glyph="village" width="26" height="22"></canvas>hamlet</span>
+          <span><canvas class="lg" data-glyph="ruin" width="26" height="22"></canvas>old ruins</span>
+          <span><canvas class="lg" data-glyph="shrine" width="26" height="22"></canvas>shrine</span>
+          <span><canvas class="lg" data-glyph="tower" width="26" height="22"></canvas>watchtower</span>
+        </div>
+      </section>
+
+      <footer class="panel-foot">
+        <p>Drag to pan · scroll to zoom · click the land to survey a founding site for your town.</p>
+      </footer>
+    </aside>
+
+    <main id="map-wrap">
+      <div id="map-frame">
+        <canvas id="map-canvas"></canvas>
+        <div id="tooltip" hidden></div>
+        <div id="forging" hidden><span>The world takes shape&hellip;</span></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/rng.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/names.js"></script>
+  <script src="js/worldgen.js"></script>
+  <script src="js/glyphs.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/anim.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
